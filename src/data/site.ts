@@ -14,7 +14,7 @@ export const site = {
   whatsapp: { display: "+234 904 099 0548", href: "https://wa.me/2349040990548" },
   location: "Remote · Working worldwide",
   timezone: "UTC",
-  url: "https://okporclinton.dev",
+  url: "https://portfolio-ten-henna-67.vercel.app",
   available: true,
   year: 2026,
   socials: [
