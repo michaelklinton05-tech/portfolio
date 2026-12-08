@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+An immersive creative-developer portfolio built with Next.js 16 (App Router), Tailwind CSS 4,
+GSAP + ScrollTrigger, Framer Motion, React Three Fiber and Lenis smooth scrolling.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Make it yours
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Almost everything lives in `src/data/site.ts`**: name, role, tagline, email, socials, stats,
+journey, skills, the projects, experience and services.
+Every value in it is placeholder content — replace it all before publishing.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Colours, fonts, glass / grain / gradient styles | `src/app/globals.css` (`@theme` block) |
+| Fonts | `src/app/layout.tsx` (Syne, Space Grotesk, JetBrains Mono) |
+| SEO title, description, Open Graph | `src/app/layout.tsx` (built from `site.ts`) |
+| 3D hero blob (GLSL shader) | `src/components/HeroScene.tsx` |
+| Project preview artwork | `src/components/previews/ProjectPreview.tsx` — swap for `next/image` screenshots |
+| Portrait | `Portrait()` in `src/components/sections/About.tsx` — swap the SVG for a photo |
+| Contact form backend | `src/app/api/contact/route.ts` — validates and logs; add an email provider (e.g. Resend) to receive messages |
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/            layout, page, template (page transitions), work/[slug], api/contact, sitemap, robots
+  components/
+    sections/     Hero, About (+ pinned journey), Skills, Work, Experience, Services, Contact, Footer
+    ui/           Nav, Cursor, Preloader, SmoothScroll, Buttons, Primitives (reveals, tilt, magnetic, parallax…)
+    previews/     code-drawn project previews
+    CaseStudy.tsx project detail page
+  data/site.ts    all content
+  lib/            scroll + intro helpers
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Accessibility & motion
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `prefers-reduced-motion` disables smooth scroll, the 3D scene, the preloader, parallax and pinning.
+- Custom cursor only appears on mouse/trackpad devices.
+- Skip link, semantic landmarks, labelled form fields and visible focus styles.
